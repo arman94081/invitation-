@@ -1,16 +1,3 @@
-Aapki dono baatein fix kar di gayi hain:
-
-1. **Automatic Scroll:** Flower par tap karte hi envelope khulega aur invitation page dheere-dheere **automatically niche scroll hoga** (har page par 4.5 second ruk kar smooth scroll). Saath hi user apne haath se bhi scroll kar sakta hai; aur agar user touch/scroll kare to auto-scroll ruk jayega taaki disturb na ho.
-2. **Song File Extension (`rab_ne_milayi.mpeg`):** Aapke GitHub par file ka naam `rab_ne_milayi.mpeg` hai. Code me audio source ko exact **`./rab_ne_milayi.mpeg`** kar diya gaya hai, saath hi fallback me `./rab_ne_milayi.mp3` bhi rakha hai taaki kisi bhi browser me song 100% baje.
-
-### GitHub Par Update Kaise Karein:
-1. GitHub me `index.html` open karein → **Edit (Pencil)** par click karein.
-2. Purana code hata kar niche wala final code paste karein → **Commit changes** dabayein.
-3. 2 minute baad `https://arman94081.github.io/invitation-/` par **Ctrl + Shift + R** karke refresh karein.
-
-### Final Code (`index.html`):
-
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -25,7 +12,6 @@ Aapki dono baatein fix kar di gayi hain:
   <style>
     :root {
       --ivory: #f8f3ea;
-      --blush-light: #fbf1f3;
       --burgundy: #822542;
       --ink: #3b282b;
     }
@@ -52,30 +38,6 @@ Aapki dono baatein fix kar di gayi hain:
       overflow-x: hidden;
     }
 
-    body.lock-scroll {
-      overflow: hidden;
-      height: 100vh;
-    }
-
-    /* Floating Rose Petals */
-    .petal-float {
-      position: fixed;
-      top: -30px;
-      width: 13px;
-      height: 13px;
-      background: radial-gradient(circle, #f7c6d4, #d97a98);
-      border-radius: 60% 40% 70% 30%;
-      opacity: 0.55;
-      pointer-events: none;
-      z-index: 999;
-      animation: fallPetal linear infinite;
-    }
-
-    @keyframes fallPetal {
-      0% { transform: translateY(-20px) rotate(0deg); opacity: 0.6; }
-      100% { transform: translateY(105vh) rotate(360deg); opacity: 0.1; }
-    }
-
     .phone-page {
       width: 100%;
       max-width: 430px;
@@ -96,14 +58,6 @@ Aapki dono baatein fix kar di gayi hain:
       text-align: center;
       overflow: hidden;
       padding: 34px 24px;
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.85s ease, transform 0.85s ease;
-    }
-
-    section.in-view {
-      opacity: 1;
-      transform: translateY(0);
     }
 
     .z-content {
@@ -116,7 +70,7 @@ Aapki dono baatein fix kar di gayi hain:
     }
 
     /* =====================================================
-       SCREEN 0: ENVELOPE OPENING
+       ENVELOPE OPENING SCREEN
        ===================================================== */
     .envelope-screen {
       position: fixed;
@@ -125,7 +79,7 @@ Aapki dono baatein fix kar di gayi hain:
       display: flex;
       justify-content: center;
       background: #151213;
-      transition: opacity 0.75s ease, visibility 0.75s ease;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
     }
 
     .envelope-screen.hidden {
@@ -162,11 +116,11 @@ Aapki dono baatein fix kar di gayi hain:
       position: relative; z-index: 5; width: 100%;
       display: flex; flex-direction: column; align-items: center;
       text-align: center; margin-top: -18px;
-      transition: transform 0.6s ease, opacity 0.6s ease;
+      transition: transform 0.55s ease, opacity 0.55s ease;
     }
 
     .envelope-screen.opening .env-center {
-      transform: scale(1.12);
+      transform: scale(1.1);
       opacity: 0;
     }
 
@@ -182,7 +136,7 @@ Aapki dono baatein fix kar di gayi hain:
 
     .env-box {
       position: relative; width: 272px; height: 184px; margin-bottom: 36px;
-      cursor: pointer; transition: transform 0.45s ease;
+      cursor: pointer; transition: transform 0.35s ease;
     }
     .env-box:active { transform: scale(0.96); }
 
@@ -350,10 +304,10 @@ Aapki dono baatein fix kar di gayi hain:
     .sound-fab svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.9; }
   </style>
 </head>
-<body class="lock-scroll">
+<body>
 
   <!-- ENVELOPE OPENING SCREEN -->
-  <div class="envelope-screen" id="envelopeScreen">
+  <div class="envelope-screen" id="envelopeScreen" onclick="openEnvelope()">
     <div class="envelope-inner">
       <svg class="env-wash-svg" viewBox="0 0 430 850" preserveAspectRatio="none">
         <defs>
@@ -372,7 +326,6 @@ Aapki dono baatein fix kar di gayi hain:
         <ellipse cx="105" cy="580" rx="190" ry="155" fill="url(#softWash2)"/>
       </svg>
 
-      <!-- TOP-RIGHT BLOSSOMS -->
       <svg class="env-corner-tl" viewBox="0 0 200 220">
         <defs>
           <radialGradient id="roseDeepGrad" cx="50%" cy="50%" r="55%">
@@ -394,14 +347,8 @@ Aapki dono baatein fix kar di gayi hain:
           <ellipse cx="0" cy="20" rx="40" ry="27" fill="url(#roseDeepGrad)"/>
           <circle cx="0" cy="-4" r="10" fill="#f3d29c"/>
         </g>
-        <g transform="translate(180, 108)">
-          <ellipse cx="-25" cy="0" rx="35" ry="24" fill="url(#roseDeepGrad)" transform="rotate(-15)"/>
-          <ellipse cx="25" cy="0" rx="35" ry="24" fill="url(#roseDeepGrad)" transform="rotate(15)"/>
-          <circle cx="0" cy="2" r="8" fill="#f3d29c"/>
-        </g>
       </svg>
 
-      <!-- BOTTOM-LEFT BLOSSOMS -->
       <svg class="env-corner-br" viewBox="0 0 200 220">
         <g transform="translate(68, 178)">
           <ellipse cx="-40" cy="-6" rx="48" ry="31" fill="url(#roseDeepGrad)" transform="rotate(-20)"/>
@@ -409,18 +356,13 @@ Aapki dono baatein fix kar di gayi hain:
           <ellipse cx="0" cy="-36" rx="35" ry="41" fill="url(#roseDeepGrad)"/>
           <circle cx="0" cy="-6" r="11" fill="#f3d29c"/>
         </g>
-        <g transform="translate(124, 195)">
-          <ellipse cx="-28" cy="0" rx="38" ry="26" fill="url(#roseDeepGrad)" transform="rotate(-12)"/>
-          <ellipse cx="28" cy="0" rx="38" ry="26" fill="url(#roseDeepGrad)" transform="rotate(12)"/>
-          <circle cx="0" cy="-2" r="9" fill="#f3d29c"/>
-        </g>
       </svg>
 
       <div class="env-center">
         <div class="env-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
         <div class="env-invited">YOU ARE INVITED</div>
 
-        <div class="env-box" onclick="openEnvelope()">
+        <div class="env-box">
           <div class="env-paper">
             <svg style="position:absolute; inset:0; width:100%; height:100%;" viewBox="0 0 270 184" preserveAspectRatio="none">
               <path d="M0 0 L135 102 L270 0 Z" fill="#d89ea9" fill-opacity="0.38" stroke="#9c5f6c" stroke-width="1.25"/>
@@ -444,7 +386,7 @@ Aapki dono baatein fix kar di gayi hain:
           </div>
         </div>
 
-        <div class="env-tap-text" onclick="openEnvelope()">Tap the flower to open</div>
+        <div class="env-tap-text">Tap the flower to open</div>
       </div>
     </div>
   </div>
@@ -587,7 +529,7 @@ Aapki dono baatein fix kar di gayi hain:
       </div>
     </section>
 
-    <!-- PAGE 3: WELCOME NOTE ON TORN PAPER -->
+    <!-- PAGE 3: WELCOME NOTE -->
     <section class="welcome-page">
       <svg class="petal-collage-bg" viewBox="0 0 430 850" preserveAspectRatio="none">
         <rect width="430" height="850" fill="#d9a5b3"/>
@@ -729,7 +671,6 @@ Aapki dono baatein fix kar di gayi hain:
         <h2 class="venue-name-script">Rajdhani Function Hall</h2>
         <p class="venue-sub">Bawachi Road, Opposite Bus Depot, Paranda</p>
 
-        <!-- LIVE GOOGLE MAP PREVIEW -->
         <div class="map-box">
           <iframe
             title="Rajdhani Function Hall Paranda Map"
@@ -836,7 +777,7 @@ Aapki dono baatein fix kar di gayi hain:
     </section>
   </div>
 
-  <!-- FLOATING SOUND BUTTON -->
+  <!-- SOUND FAB -->
   <button type="button" class="sound-fab" id="soundBtn" onclick="toggleSound()" aria-label="Toggle Sound">
     <svg id="soundIcon" viewBox="0 0 24 24">
       <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
@@ -845,7 +786,7 @@ Aapki dono baatein fix kar di gayi hain:
     </svg>
   </button>
 
-  <!-- SONG AUDIO: Exact uploaded filename rab_ne_milayi.mpeg -->
+  <!-- AUDIO: exact uploaded file rab_ne_milayi.mpeg -->
   <audio id="bgSong" preload="auto" loop>
     <source src="./rab_ne_milayi.mpeg" type="audio/mpeg" />
     <source src="./rab_ne_milayi.mp3" type="audio/mpeg" />
@@ -853,60 +794,7 @@ Aapki dono baatein fix kar di gayi hain:
 
   <script>
     /* =====================================================
-       0. FLOATING PETALS
-       ===================================================== */
-    for (let i = 0; i < 12; i++) {
-      const p = document.createElement('div');
-      p.className = 'petal-float';
-      p.style.left = Math.random() * 100 + 'vw';
-      p.style.animationDuration = (7 + Math.random() * 7) + 's';
-      p.style.animationDelay = (Math.random() * 6) + 's';
-      p.style.transform = `scale(${0.6 + Math.random() * 0.8})`;
-      document.body.appendChild(p);
-    }
-
-    /* =====================================================
-       1. SCROLL REVEAL + AUTOMATIC SCROLL
-       ===================================================== */
-    const sections = Array.from(document.querySelectorAll('section'));
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('in-view');
-      });
-    }, { threshold: 0.15 });
-    sections.forEach(s => observer.observe(s));
-    if (sections[0]) sections[0].classList.add('in-view');
-
-    let autoScrollTimer = null;
-    let currentAutoIndex = 0;
-    let userInterrupted = false;
-
-    function startAutoScroll() {
-      if (autoScrollTimer) clearTimeout(autoScrollTimer);
-      currentAutoIndex = 0;
-
-      function scrollNext() {
-        if (userInterrupted) return;
-        currentAutoIndex++;
-        if (currentAutoIndex < sections.length) {
-          sections[currentAutoIndex].scrollIntoView({ behavior: 'smooth', block: 'start' });
-          autoScrollTimer = setTimeout(scrollNext, 4600);
-        }
-      }
-
-      autoScrollTimer = setTimeout(scrollNext, 4200);
-    }
-
-    // Stop auto-scroll if user manually scrolls/touches
-    ['wheel', 'touchstart', 'mousedown'].forEach(evt => {
-      window.addEventListener(evt, () => {
-        userInterrupted = true;
-        if (autoScrollTimer) clearTimeout(autoScrollTimer);
-      }, { passive: true });
-    });
-
-    /* =====================================================
-       2. 30-SECOND "RAB NE MILAYI DHADKAN" SONG PLAYER
+       AUTO-SCROLL + AUDIO + WHATSAPP WISH
        ===================================================== */
     let soundOn = true;
     let musicStarted = false;
@@ -977,7 +865,6 @@ Aapki dono baatein fix kar di gayi hain:
 
       bgSong.currentTime = 0;
       bgSong.volume = 0.9;
-
       bgSong.onerror = () => startSynth30s();
 
       const p = bgSong.play();
@@ -1028,9 +915,35 @@ Aapki dono baatein fix kar di gayi hain:
       }
     }
 
-    /* =====================================================
-       3. OPEN ENVELOPE, START SONG & AUTO-SCROLL
-       ===================================================== */
+    /* AUTO SCROLL */
+    let autoTimer = null;
+    let autoIdx = 0;
+    let userInterrupted = false;
+    const sections = Array.from(document.querySelectorAll('section'));
+
+    function startAutoScroll() {
+      if (autoTimer) clearTimeout(autoTimer);
+      autoIdx = 0;
+      userInterrupted = false;
+
+      function next() {
+        if (userInterrupted) return;
+        autoIdx++;
+        if (autoIdx < sections.length) {
+          sections[autoIdx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+          autoTimer = setTimeout(next, 4600);
+        }
+      }
+      autoTimer = setTimeout(next, 4200);
+    }
+
+    ['wheel', 'touchstart', 'mousedown'].forEach(evt => {
+      window.addEventListener(evt, () => {
+        userInterrupted = true;
+        if (autoTimer) clearTimeout(autoTimer);
+      }, { passive: true });
+    });
+
     function openEnvelope() {
       const env = document.getElementById('envelopeScreen');
       if (!env || env.classList.contains('hidden')) return;
@@ -1040,9 +953,8 @@ Aapki dono baatein fix kar di gayi hain:
 
       setTimeout(() => {
         env.classList.add('hidden');
-        document.body.classList.remove('lock-scroll');
         startAutoScroll();
-      }, 600);
+      }, 550);
     }
 
     function replayOpening() {
@@ -1050,7 +962,6 @@ Aapki dono baatein fix kar di gayi hain:
       const env = document.getElementById('envelopeScreen');
       if (!env) return;
 
-      document.body.classList.add('lock-scroll');
       env.classList.remove('hidden');
       env.classList.remove('opening');
 
@@ -1058,17 +969,13 @@ Aapki dono baatein fix kar di gayi hain:
         env.classList.add('opening');
         setTimeout(() => {
           env.classList.add('hidden');
-          document.body.classList.remove('lock-scroll');
           startAutoScroll();
-        }, 620);
-      }, 380);
+        }, 580);
+      }, 300);
     }
 
-    /* =====================================================
-       4. LIVE COUNTDOWN
-       ===================================================== */
+    /* COUNTDOWN */
     const targetTime = new Date("December 29, 2026 19:00:00+05:30").getTime();
-
     function updateCountdown() {
       const diff = targetTime - Date.now();
       if (diff <= 0) {
@@ -1091,9 +998,6 @@ Aapki dono baatein fix kar di gayi hain:
     setInterval(updateCountdown, 1000);
     updateCountdown();
 
-    /* =====================================================
-       5. APPLE CALENDAR (.ICS)
-       ===================================================== */
     function downloadICS() {
       const ics = [
         "BEGIN:VCALENDAR",
@@ -1118,9 +1022,6 @@ Aapki dono baatein fix kar di gayi hain:
       a.click();
     }
 
-    /* =====================================================
-       6. WISH -> DIRECT WHATSAPP (+919922857867)
-       ===================================================== */
     function sendWishToWhatsApp(e) {
       e.preventDefault();
       const name = document.getElementById('guestName').value.trim();
@@ -1128,13 +1029,9 @@ Aapki dono baatein fix kar di gayi hain:
       if (!name || !wish) return;
 
       const msg = `Assalamualaikum! 🌸\n\n*Du‘ā / Wish for Aasma & Azgar Ali:*\n"${wish}"\n\n— ${name}`;
-      const waUrl = `https://wa.me/919922857867?text=${encodeURIComponent(msg)}`;
-      window.open(waUrl, '_blank');
+      window.open(`https://wa.me/919922857867?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
-    /* =====================================================
-       7. SHARE INVITATION
-       ===================================================== */
     function shareInvitation() {
       const data = {
         title: "Aasma & Azgar Ali | Walimatul Urus",
@@ -1153,6 +1050,3 @@ Aapki dono baatein fix kar di gayi hain:
   </script>
 </body>
 </html>
-```
-
-Ab GitHub par update karke refresh karein — envelope khulte hi **automatic smooth scroll** shuru ho jayega aur **`rab_ne_milayi.mpeg`** song bajega!
